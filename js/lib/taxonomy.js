@@ -105,9 +105,9 @@ export const TAXONOMY = [
 // Fundamentals are taught in a CS degree; we mark them as covered by coursework
 // plus the projects that exercise them, rather than pretending they're "tools".
 export const FUNDAMENTAL_EVIDENCE = {
-  "Data structures & algorithms": { projects: ["devscout", "fifa"], note: "B.S. Computer Science coursework; ranking and simulation work" },
-  "System design": { projects: ["roleradar", "devscout"], note: "Multi-service architectures: Next.js → Spring Boot → Python workers; multi-tenant SaaS" },
-  "Object-oriented design": { projects: ["roleradar", "jarvis"], note: "Java/Spring Boot services and typed Python" },
+  "Data structures & algorithms": { projects: ["fifa", "bayou"], note: "B.S. Computer Science coursework; simulation and spatial-search work" },
+  "System design": { projects: ["bayou", "fifa"], note: "Multi-service architecture: FastAPI + Celery workers, PostGIS, Next.js frontend" },
+  "Object-oriented design": { projects: ["jarvis"], note: "Strictly typed Python with mypy" },
 };
 
 function escapeRe(s) {

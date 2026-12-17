@@ -10,7 +10,7 @@ import { $, esc, ICONS } from "./util.js";
 const SUGGESTIONS = [
   "What has he built?",
   "Does he know AWS?",
-  "Tell me about DevScout",
+  "Tell me about Jarvis AI",
   "Why should we hire him?",
   "When does he graduate?",
 ];

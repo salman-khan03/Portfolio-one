@@ -34,7 +34,7 @@ export const PROFILE = {
 export const ABOUT = {
   intro: [
     "I'm a Computer Science senior at North American University in Houston, graduating in May 2027. I build backend-heavy, full-stack products — and lately, AI systems that have to be right, not just impressive.",
-    "My projects share one habit: I measure them. DevScout ships with a ranking evaluation harness, Jarvis runs 100 tests at 98% branch coverage, and RoleRadar refuses to let an AI write a sentence it can't cite. I'd rather show a number I can defend than a demo that only works once.",
+    "My projects share one habit: I measure them. Jarvis runs 100 tests at 98% branch coverage, Bayou ships with a 48-test suite, and my World Cup predictor only got good after I found and fixed a bug that inflated its scoring rates 4–5×. I'd rather show a number I can defend than a demo that only works once.",
     "I don't have a big-tech internship on my résumé yet, so this site is built to let my work speak instead: real repositories, real tests, and an AI agent you can point at your job description.",
   ],
   principles: [
@@ -115,64 +115,6 @@ export const EXPERIENCE = [
 // ----------------------------------------------------------------------------
 export const PROJECTS = [
   {
-    id: "devscout",
-    name: "DevScout",
-    tagline: "Developer talent intelligence — find engineers by the work they've shipped",
-    category: "Full-Stack · AI Search",
-    status: "complete",
-    featured: true,
-    year: "2026",
-    thumbnail: "assets/projects/devscout.svg",
-    summary:
-      "Multi-tenant SaaS that ranks GitHub developers for recruiters using hybrid vector + lexical + signal ranking, with a checkable evidence trail behind every result.",
-    problem:
-      "Keyword search fails when recruiters describe the work instead of the stack (\"async runtime contributor\" vs \"Rust\"), and generated AI summaries about people can't be verified.",
-    built: [
-      "Three rankers (pgvector embeddings, Postgres tsvector, activity signal) fused with reciprocal rank fusion",
-      "An evaluation harness scoring every ranking mode against 18 labelled queries (P@10, R@50, MRR, nDCG@10)",
-      "Tenant isolation enforced twice: query predicates plus Postgres row-level security",
-      "Stripe billing, RBAC, a shared candidate pipeline, Prometheus metrics",
-    ],
-    metrics: [
-      { label: "nDCG@10 (hybrid vs lexical)", value: "0.822 vs 0.509" },
-      { label: "Automated tests", value: "58" },
-      { label: "Queries with zero results (hybrid)", value: "0 of 18" },
-    ],
-    metricsNote: "Measured on synthetic, labelled demo data — compares ranking modes, not real-world precision.",
-    tests: 58,
-    stack: ["TypeScript", "React", "Vite", "Tailwind CSS", "Node.js", "Express", "PostgreSQL", "pgvector", "Redis", "Stripe", "Prometheus", "Vitest", "Docker"],
-    links: { github: "https://github.com/salman-khan03/DevScout", demo: "", video: "", caseStudy: "" },
-  },
-  {
-    id: "roleradar",
-    name: "RoleRadar (JobEngine)",
-    tagline: "Evidence-grounded AI job intelligence: should I apply, and why?",
-    category: "Backend · AI · Data",
-    status: "complete",
-    featured: true,
-    year: "2026",
-    thumbnail: "assets/projects/roleradar.svg",
-    summary:
-      "Job platform that deduplicates ~35k internship and new-grad listings, attaches an H-1B sponsorship signal from DOL filings, and scores each role against a résumé with cited evidence.",
-    problem:
-      "Job boards can't tell candidates who actually sponsors, and \"chat with your résumé\" tools invent claims you can't defend in an interview.",
-    built: [
-      "Ingest pipeline that normalizes and deduplicates ~35k listings into PostgreSQL",
-      "Deterministic verdict and match score; the model only writes prose, and any uncited sentence is deleted",
-      "Hard-constraint gate (graduation window, sponsorship, work authorization) that can veto a match",
-      "Next.js frontend → Spring Boot API → Python decision workers, with pgvector and Redis",
-    ],
-    metrics: [
-      { label: "Listings deduplicated", value: "~35,000" },
-      { label: "Automated tests", value: "283" },
-      { label: "Services", value: "Next.js · Spring Boot · Python" },
-    ],
-    metricsNote: "",
-    tests: 283,
-    stack: ["Python", "FastAPI", "Java", "Spring Boot", "Next.js", "PostgreSQL", "pgvector", "Redis", "Docker", "GitHub Actions", "AWS", "LLM APIs"],
-    links: { github: "https://github.com/salman-khan03/JobEngine", demo: "", video: "", caseStudy: "" },
-  },
-  {
     id: "jarvis",
     name: "Jarvis AI",
     tagline: "A personal AI agent with tool calling, memory, and production-grade tests",
@@ -207,7 +149,7 @@ export const PROJECTS = [
     tagline: "Houston real-estate intelligence: flood risk, AI leasing and deal flow",
     category: "Full-Stack · Geospatial",
     status: "complete",
-    featured: false,
+    featured: true,
     year: "2026",
     thumbnail: "assets/projects/bayou.svg",
     summary:
@@ -235,7 +177,7 @@ export const PROJECTS = [
     tagline: "ML match predictions and full-tournament Monte Carlo simulation",
     category: "ML · Full-Stack",
     status: "complete",
-    featured: false,
+    featured: true,
     year: "2026",
     thumbnail: "assets/projects/fifa.svg",
     summary:
@@ -252,29 +194,6 @@ export const PROJECTS = [
     tests: 0,
     stack: ["Python", "FastAPI", "XGBoost", "Monte Carlo simulation", "Next.js", "React", "TypeScript", "Three.js", "Supabase", "Stripe"],
     links: { github: "", demo: "", video: "", caseStudy: "" },
-  },
-  {
-    id: "fitforge",
-    name: "FitForge AI",
-    tagline: "RAG fitness coach grounded in a curated knowledge base",
-    category: "AI · RAG",
-    status: "in-progress",
-    featured: false,
-    year: "2026",
-    thumbnail: "assets/projects/fitforge.svg",
-    summary:
-      "AI coaching app that answers training questions with retrieval-augmented generation over a curated fitness knowledge base. Deployment and evaluation metrics in progress.",
-    problem: "Generic chatbots give confident, unsourced fitness advice.",
-    built: [
-      "RAG pipeline with ChromaDB retrieval and a FastAPI backend",
-      "Next.js frontend, Supabase auth, Dockerized 47-file monorepo",
-      "Evaluation harness for retrieval quality (in progress)",
-    ],
-    metrics: [],
-    metricsNote: "",
-    tests: 0,
-    stack: ["Python", "FastAPI", "RAG", "ChromaDB", "Next.js", "React", "Supabase", "Docker"],
-    links: { github: "https://github.com/salman-khan03/FitForge-AI", demo: "", video: "", caseStudy: "" },
   },
   {
     id: "capstone",
@@ -353,21 +272,17 @@ export const SKILLS = [
   {
     group: "Languages",
     items: [
-      { name: "Python", projects: ["jarvis", "roleradar", "bayou", "fifa", "fitforge"] },
-      { name: "TypeScript", projects: ["devscout", "bayou", "fifa"] },
-      { name: "JavaScript", projects: ["portfolio", "devscout"] },
-      { name: "Java", projects: ["roleradar"] },
-      { name: "SQL", projects: ["devscout", "roleradar", "bayou"] },
+      { name: "Python", projects: ["jarvis", "bayou", "fifa"] },
+      { name: "TypeScript", projects: ["bayou", "fifa"] },
+      { name: "JavaScript", projects: ["portfolio"] },
+      { name: "SQL", projects: ["bayou"] },
     ],
   },
   {
     group: "Backend",
     items: [
-      { name: "FastAPI", projects: ["roleradar", "bayou", "fifa", "fitforge"] },
-      { name: "Node.js", projects: ["devscout"] },
-      { name: "Express", projects: ["devscout"] },
-      { name: "Spring Boot", projects: ["roleradar"] },
-      { name: "REST APIs", projects: ["devscout", "roleradar", "bayou"] },
+      { name: "FastAPI", projects: ["bayou", "fifa"] },
+      { name: "REST APIs", projects: ["bayou"] },
       { name: "Celery", projects: ["bayou"] },
       { name: "Serverless", projects: ["portfolio", "jarvis"] },
     ],
@@ -375,10 +290,8 @@ export const SKILLS = [
   {
     group: "Frontend",
     items: [
-      { name: "React", projects: ["devscout", "fifa", "bayou", "fitforge"] },
-      { name: "Next.js", projects: ["roleradar", "fifa", "bayou", "fitforge"] },
-      { name: "Tailwind CSS", projects: ["devscout"] },
-      { name: "Vite", projects: ["devscout"] },
+      { name: "React", projects: ["fifa", "bayou"] },
+      { name: "Next.js", projects: ["fifa", "bayou"] },
       { name: "Three.js", projects: ["fifa"] },
       { name: "MapLibre", projects: ["bayou"] },
       { name: "HTML/CSS", projects: ["portfolio"] },
@@ -387,23 +300,21 @@ export const SKILLS = [
   {
     group: "Data",
     items: [
-      { name: "PostgreSQL", projects: ["devscout", "roleradar", "bayou"] },
-      { name: "pgvector", projects: ["devscout", "roleradar", "bayou"] },
+      { name: "PostgreSQL", projects: ["bayou"] },
+      { name: "pgvector", projects: ["bayou"] },
       { name: "PostGIS", projects: ["bayou"] },
-      { name: "Redis", projects: ["devscout", "roleradar"] },
-      { name: "Supabase", projects: ["bayou", "fifa", "fitforge"] },
-      { name: "ChromaDB", projects: ["fitforge", "bayou"] },
+      { name: "Supabase", projects: ["bayou", "fifa"] },
+      { name: "ChromaDB", projects: ["bayou"] },
     ],
   },
   {
     group: "AI & ML",
     items: [
-      { name: "LLM APIs", projects: ["jarvis", "roleradar", "portfolio"] },
+      { name: "LLM APIs", projects: ["jarvis", "portfolio"] },
       { name: "AI Agents", projects: ["jarvis", "capstone", "portfolio"] },
       { name: "Tool calling", projects: ["jarvis"] },
-      { name: "RAG", projects: ["fitforge", "portfolio"] },
-      { name: "Vector search", projects: ["devscout", "bayou", "roleradar"] },
-      { name: "Search ranking & evaluation", projects: ["devscout"] },
+      { name: "RAG", projects: ["portfolio"] },
+      { name: "Vector search", projects: ["bayou"] },
       { name: "Machine Learning", projects: ["fifa"] },
       { name: "XGBoost", projects: ["fifa"] },
       { name: "Monte Carlo simulation", projects: ["fifa"] },
@@ -412,24 +323,19 @@ export const SKILLS = [
   {
     group: "Cloud & DevOps",
     items: [
-      { name: "Docker", projects: ["devscout", "roleradar", "fitforge", "jarvis"] },
-      { name: "GitHub Actions", projects: ["jarvis", "roleradar", "portfolio"] },
-      { name: "CI/CD", projects: ["jarvis", "roleradar", "portfolio"] },
-      { name: "AWS", projects: ["roleradar"], note: "Studying for AWS Developer – Associate (DVA-C03)" },
+      { name: "Docker", projects: ["jarvis"] },
+      { name: "GitHub Actions", projects: ["jarvis", "portfolio"] },
+      { name: "CI/CD", projects: ["jarvis", "portfolio"] },
       { name: "Vercel", projects: ["jarvis", "portfolio"] },
-      { name: "Render", projects: ["devscout"] },
     ],
   },
   {
     group: "Quality & Security",
     items: [
-      { name: "Automated testing", projects: ["jarvis", "roleradar", "devscout", "bayou"] },
-      { name: "pytest", projects: ["jarvis", "roleradar"] },
-      { name: "Vitest", projects: ["devscout"] },
+      { name: "Automated testing", projects: ["jarvis", "bayou"] },
+      { name: "pytest", projects: ["jarvis"] },
       { name: "Static typing (mypy strict)", projects: ["jarvis"] },
-      { name: "RBAC & row-level security", projects: ["devscout"] },
-      { name: "Observability (Prometheus)", projects: ["devscout"] },
-      { name: "Payments (Stripe)", projects: ["devscout", "fifa"] },
+      { name: "Payments (Stripe)", projects: ["fifa"] },
     ],
   },
 ];

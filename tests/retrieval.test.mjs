@@ -3,8 +3,8 @@ import assert from "node:assert/strict";
 import { localAnswer, knowledgeText } from "../js/lib/retrieval.js";
 
 test("answers a project question from site data", () => {
-  const a = localAnswer("Tell me about DevScout");
-  assert.match(a.text, /DevScout/);
+  const a = localAnswer("Tell me about Jarvis AI");
+  assert.match(a.text, /Jarvis/);
   assert.ok(a.sources.length > 0);
 });
 
@@ -25,5 +25,5 @@ test("off-topic questions fall back instead of inventing", () => {
 
 test("knowledge text covers every project", () => {
   const k = knowledgeText();
-  for (const name of ["DevScout", "RoleRadar", "Jarvis", "Bayou", "FitForge"]) assert.match(k, new RegExp(name));
+  for (const name of ["Jarvis", "Bayou", "World Cup", "Capstone", "Portfolio"]) assert.match(k, new RegExp(name));
 });

@@ -44,7 +44,7 @@ export function buildChunks() {
     title: "About Salman",
     url: "about.html",
     text: `${PROFILE.name} ${PROFILE.title} ${PROFILE.tagline} ${ABOUT.intro.join(" ")} ${PROFILE.lookingFor}`,
-    answer: `${PROFILE.name} is a Computer Science senior at North American University (graduating ${PROFILE.graduation}) focused on backend, full-stack and AI engineering. He measures what he builds: DevScout ships with a ranking evaluation harness, Jarvis runs 100 tests at 98% branch coverage, and RoleRadar's AI can only state what it can cite.`,
+    answer: `${PROFILE.name} is a Computer Science senior at North American University (graduating ${PROFILE.graduation}) focused on backend, full-stack and AI engineering. He measures what he builds: Jarvis runs 100 tests at 98% branch coverage and Bayou ships with a 48-test suite.`,
   });
   chunks.push({
     id: "currently",
@@ -157,7 +157,7 @@ const INTENTS = [
     id: "why",
     re: /\b(why (should|would) (we|i) hire|why hire|what makes him|stand out|strength)/i,
     answer: () =>
-      `He ships measured, tested work: DevScout includes a ranking evaluation harness (hybrid nDCG@10 0.822 vs 0.509 lexical on labelled demo data), Jarvis has 100 tests at 98% branch coverage, and RoleRadar's AI can only state what it can cite. Try the Job Fit Agent with your job description to see the evidence for your role.`,
+      `He ships measured, tested work: Jarvis AI has 100 tests at 98% branch coverage, Bayou joins FEMA flood data with listings behind a 48-test suite, and his World Cup predictor improved after he found and fixed a bug that inflated scoring rates 4–5×. Try the Job Fit Agent with your job description to see the evidence for your role.`,
     sources: [{ title: "Job Fit Agent", url: "agent.html" }, { title: "Projects", url: "projects.html" }],
   },
 ];
