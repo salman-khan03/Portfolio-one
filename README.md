@@ -7,7 +7,9 @@ A space-themed, "mission control" portfolio for a May 2027 new-grad software eng
 - **Job Fit Agent:** a recruiter pastes a job description. The agent extracts requirements, matches each one to evidence in the projects, flags gaps honestly, checks seniority and degree signals, and drafts an outreach email.
 - **Terminal / command palette:** press <kbd>Ctrl</kbd>/<kbd>⌘</kbd>+<kbd>K</kbd> or <kbd>/</kbd> (try `help`, `projects`, `sudo hire salman`).
 - **Projects:** thumbnails, filters, search, case-study pop-ups with deep links (`/projects#jarvis`), and buttons for code, live demo and video.
-- Animated starfield, live GitHub stats, per-page SEO metadata, sitemap, JSON-LD, accessible markup, a mobile layout, and reduced-motion support.
+- **Scroll-driven motion (GSAP + ScrollTrigger + Lenis):** a hero name that assembles letter by letter, a pinned statement that lights up word by word, count-up stats, a pinned **horizontal project reel** (stacking cards on mobile), skill marquees that speed up and reverse with your scroll, a timeline that draws itself, and a zoom-in finale. There's also a scroll progress bar, a custom cursor and magnetic buttons.
+- **An always-on 3D galaxy (Three.js + React Three Fiber):** about 9,000 GPU particles that never stop spinning. It morphs from a spiral galaxy to a ringed planet to a wormhole as you scroll, warps with scroll speed, and tilts with the mouse. It falls back to a 2D starfield without WebGL, and all motion respects "reduce motion".
+- Live GitHub stats, per-page SEO metadata, sitemap, JSON-LD, accessible markup, a mobile layout, and reduced-motion support.
 - **Quality:** strict TypeScript, Vitest unit tests (agent, chatbot, API route), a content validator, and GitHub Actions CI with a production build on every push.
 
 **Recommended host: Vercel** (free Hobby plan). It runs Next.js natively, so the AI chatbot route works there. GitHub Pages is also set up as a free static mirror.
@@ -125,6 +127,9 @@ On Pages the chatbot uses its in-browser engine, because GitHub Pages can't run 
 | Change my headline, email or links | `PROFILE` in `src/lib/data.ts` |
 | Change the About text or "Currently" list | `ABOUT` in `src/lib/data.ts` |
 | Change colors | the `:root` variables at the top of `src/app/globals.css` |
+| Change the 3D galaxy (shapes, colors, particle count) | `src/components/motion/Galaxy.tsx` |
+| Change scroll animations | `src/components/home/*.tsx` (home sections) and `src/components/motion/Motion.tsx` (site-wide reveals) |
+| Make any element animate in | add `className="reveal"` (optional `data-anim="left|right|scale|clip"`) |
 | Change a page's layout | `src/app/<page>/page.tsx` |
 | Teach the Job Fit Agent a new technology name | `src/lib/taxonomy.ts` |
 
@@ -136,6 +141,8 @@ Only put things in `data.ts` you can defend in an interview. Leave a link as `""
 src/app/                  Next.js App Router pages, layout, metadata, sitemap, robots
 src/app/api/chat/route.ts LLM chat endpoint (Vercel only)
 src/components/           React components (header, chat widget, terminal, agent, cards, modal…)
+src/components/motion/    galaxy, smooth scroll, cursor, scroll progress, reveal system
+src/components/home/      the scroll-driven home page sections
 src/lib/data.ts           ← all content lives here
 src/lib/taxonomy.ts       skill names and aliases for reading job descriptions
 src/lib/fit.ts            Job Fit Agent logic (deterministic, typed)

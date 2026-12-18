@@ -21,9 +21,10 @@ export default function Experience() {
             <h1 style={{ fontSize: "clamp(2.2rem,5vw,3.4rem)" }}>Where I&apos;ve been <span className="gradient-text">building.</span></h1>
             <p className="lead">Work, programs, education and certifications. Most of my engineering experience is in shipped projects, listed below the timeline with their evidence.</p>
           </div>
-          <div className="timeline">
+          <div className="timeline journey">
+            <span className="line-draw" aria-hidden />
             {EXPERIENCE.map((e) => (
-              <article className={`panel tl-item ${e.type} reveal`} key={e.role + e.org}>
+              <article className={`panel tl-item ${e.type} reveal`} data-anim="right" key={e.role + e.org}>
                 <div className="tl-type">{TYPE[e.type]}</div>
                 <div className="tl-head"><h3>{e.role}</h3><span className="tl-period">{e.period}</span></div>
                 <div className="tl-org">{e.org}{e.location && <span className="faint"> · {e.location}</span>}</div>
