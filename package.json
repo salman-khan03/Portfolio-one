@@ -1,14 +1,29 @@
 {
   "name": "salman-aziz-khan-portfolio",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "private": true,
   "type": "module",
-  "description": "Space-themed portfolio of Salman Aziz Khan with a grounded AI chatbot and a Job Fit Agent.",
   "scripts": {
-    "dev": "npx --yes serve -l 3000 .",
-    "test": "node --test tests/*.test.mjs",
-    "check": "node scripts/check.mjs",
-    "thumb": "node scripts/make-thumb.mjs"
+    "dev": "next dev",
+    "build": "next build",
+    "build:pages": "node scripts/build-pages.mjs",
+    "start": "next start",
+    "typecheck": "tsc --noEmit",
+    "lint": "tsc --noEmit",
+    "test": "vitest run",
+    "check": "node --experimental-strip-types scripts/check.ts",
+    "thumb": "node --experimental-strip-types scripts/make-thumb.ts"
   },
-  "engines": { "node": ">=18" }
+  "dependencies": {
+    "next": "^16.5.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2"
+  }
 }

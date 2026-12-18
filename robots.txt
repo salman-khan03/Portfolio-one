@@ -1,3 +1,0 @@
-User-agent: *
-Allow: /
-Sitemap: https://salman-khan03.github.io/Portfolio-one/sitemap.xml
