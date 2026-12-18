@@ -3,6 +3,7 @@ import Hero from "@/components/home/Hero";
 import Manifesto from "@/components/home/Manifesto";
 import ProjectReel from "@/components/home/ProjectReel";
 import Marquee from "@/components/home/Marquee";
+import Architecture from "@/components/home/Architecture";
 import Journey from "@/components/home/Journey";
 import AgentTeaser from "@/components/home/AgentTeaser";
 import Finale from "@/components/home/Finale";
@@ -26,6 +27,7 @@ export default function Home() {
         </div>
       </section>
       <ProjectReel />
+      <Architecture />
       <Marquee />
       <Journey />
       <AgentTeaser />

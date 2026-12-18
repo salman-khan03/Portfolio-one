@@ -62,8 +62,8 @@ export default function ProjectReel() {
     <section className="reel" ref={root} id="work" data-scene="2">
       <div className="reel-head container">
         <div>
-          <div className="eyebrow">Mission log</div>
-          <h2>Things I&apos;ve built <span className="gradient-text">and measured.</span></h2>
+          <div className="eyebrow" data-scramble>selected.work</div>
+          <h2>Shipped, tested, <span className="gradient-text">measured.</span></h2>
         </div>
         <div className="reel-meta">
           <div className="reel-count"><b>01</b> / {String(list.length).padStart(2, "0")}</div>
@@ -102,7 +102,7 @@ export default function ProjectReel() {
         <Link className="reel-card reel-end panel" href="/projects" data-cursor="Open">
           <span className="eyebrow">All projects</span>
           <h3>Filter, search and open every case study</h3>
-          <span className="btn btn-primary">Open the mission log <ArrowIcon /></span>
+          <span className="btn btn-primary">Open all projects <ArrowIcon /></span>
         </Link>
       </div>
     </section>

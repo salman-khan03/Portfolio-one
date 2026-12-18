@@ -20,6 +20,7 @@ export default function Motion() {
 
   useGSAP(
     () => {
+      (window as unknown as { __motionReady?: boolean }).__motionReady = true;
       const reduced = prefersReducedMotion();
       const els = gsap.utils.toArray<HTMLElement>(".reveal");
       if (reduced) {
@@ -52,6 +53,27 @@ export default function Motion() {
         gsap.fromTo(el.querySelectorAll(".w"), { opacity: 0.14 }, {
           opacity: 1, stagger: 0.1, ease: "none",
           scrollTrigger: { trigger: el, start: "top 80%", end: "bottom 45%", scrub: true },
+        });
+      });
+
+      // Decode effect: mono labels scramble through glyphs before settling.
+      const GLYPHS = "!<>-_\\/[]{}=+*^?#01";
+      gsap.utils.toArray<HTMLElement>("[data-scramble]").forEach((el) => {
+        const final = el.dataset.text ?? el.textContent ?? "";
+        el.dataset.text = final;
+        ScrollTrigger.create({
+          trigger: el, start: "top 90%", once: true,
+          onEnter: () => {
+            const state = { p: 0 };
+            gsap.to(state, {
+              p: 1, duration: 0.9, ease: "power2.out",
+              onUpdate: () => {
+                const done = Math.floor(state.p * final.length);
+                el.textContent = final.split("").map((ch, i) => (i < done || ch === " " ? ch : GLYPHS[(Math.random() * GLYPHS.length) | 0])).join("");
+              },
+              onComplete: () => { el.textContent = final; },
+            });
+          },
         });
       });
 

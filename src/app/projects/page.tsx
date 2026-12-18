@@ -12,8 +12,8 @@ export default function Projects() {
     <section>
       <div className="container">
         <div className="section-head reveal">
-          <div className="eyebrow">Projects</div>
-          <h1 style={{ fontSize: "clamp(2.2rem,5vw,3.4rem)" }}>Mission <span className="gradient-text">log.</span></h1>
+          <div className="eyebrow" data-scramble>projects/</div>
+          <h1 style={{ fontSize: "clamp(2.2rem,5vw,3.4rem)" }}>Selected <span className="gradient-text">work.</span></h1>
           <p className="lead">{PROJECTS.length} projects with code, live demos, videos and case studies. Open a card for the problem, what I built, and the results.</p>
         </div>
         <ProjectExplorer />

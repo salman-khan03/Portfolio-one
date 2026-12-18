@@ -35,10 +35,13 @@ function rand(seed: string): () => number {
 
 export function thumbSVG({ id, title, subtitle, stack = [], hue }: { id: string; title: string; subtitle: string; stack?: string[]; hue?: number }): string {
   const r = rand(id);
-  const h = hue ?? Math.floor(r() * 360);
+  const h = hue ?? 190 + Math.floor(r() * 50);
   const a = `hsl(${h} 90% 60%)`;
   const b = `hsl(${(h + 70) % 360} 85% 62%)`;
-  const stars = Array.from({ length: 90 }, () => {
+  const nodes = Array.from({ length: 9 }, (_, k) => ({ x: (k % 3) * 110 - 110 + (r() - 0.5) * 40, y: Math.floor(k / 3) * 70 + (r() - 0.5) * 30 }));
+  const graph = nodes.flatMap((n, k) => nodes.slice(k + 1).filter(() => r() < 0.35).map((m) => `<line x1="${n.x.toFixed(0)}" y1="${n.y.toFixed(0)}" x2="${m.x.toFixed(0)}" y2="${m.y.toFixed(0)}"/>`)).join("")
+    + nodes.map((n, k) => `<circle cx="${n.x.toFixed(0)}" cy="${n.y.toFixed(0)}" r="${k % 4 === 0 ? 9 : 6}" fill="${k % 4 === 0 ? a : "#0f1115"}" stroke-opacity="1"/>`).join("");
+  const stars = Array.from({ length: 40 }, () => {
     const x = (r() * 1600).toFixed(0), y = (r() * 900).toFixed(0), rad = (r() * 1.6 + 0.3).toFixed(2), o = (r() * 0.7 + 0.2).toFixed(2);
     return `<circle cx="${x}" cy="${y}" r="${rad}" fill="#fff" opacity="${o}"/>`;
   }).join("");
@@ -52,29 +55,27 @@ export function thumbSVG({ id, title, subtitle, stack = [], hue }: { id: string;
   });
   let cx = 110;
   const chipSvg = chips.map(({ t, w }) => {
-    const s = `<g transform="translate(${cx} 700)"><rect width="${w}" height="54" rx="27" fill="#0b1430" stroke="${a}" stroke-opacity=".5"/><text x="${w / 2}" y="35" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="24" fill="#cfeaff">${esc(t)}</text></g>`;
+    const s = `<g transform="translate(${cx} 700)"><rect width="${w}" height="54" rx="27" fill="#0f1115" stroke="${a}" stroke-opacity=".5"/><text x="${w / 2}" y="35" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="24" fill="#cfeaff">${esc(t)}</text></g>`;
     cx += w + 16;
     return s;
   }).join("");
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img" aria-label="${esc(title)}">
   <defs>
-    <radialGradient id="neb1" cx="80%" cy="20%" r="60%"><stop offset="0" stop-color="${b}" stop-opacity=".45"/><stop offset="1" stop-color="${b}" stop-opacity="0"/></radialGradient>
-    <radialGradient id="neb2" cx="10%" cy="90%" r="60%"><stop offset="0" stop-color="${a}" stop-opacity=".35"/><stop offset="1" stop-color="${a}" stop-opacity="0"/></radialGradient>
+    <radialGradient id="neb1" cx="80%" cy="20%" r="60%"><stop offset="0" stop-color="${b}" stop-opacity=".22"/><stop offset="1" stop-color="${b}" stop-opacity="0"/></radialGradient>
+    <radialGradient id="neb2" cx="10%" cy="90%" r="60%"><stop offset="0" stop-color="${a}" stop-opacity=".16"/><stop offset="1" stop-color="${a}" stop-opacity="0"/></radialGradient>
     <radialGradient id="planet" cx="35%" cy="30%" r="70%"><stop offset="0" stop-color="#ffffff" stop-opacity=".9"/><stop offset=".25" stop-color="${a}"/><stop offset=".7" stop-color="${b}"/><stop offset="1" stop-color="#0b1030"/></radialGradient>
-    <linearGradient id="txt" x1="0" x2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>
-    <pattern id="grid" width="64" height="64" patternUnits="userSpaceOnUse"><path d="M64 0H0V64" fill="none" stroke="#7da0ff" stroke-opacity=".07"/></pattern>
+    <linearGradient id="txt" x1="0" x2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="${a}"/></linearGradient>
+    <pattern id="grid" width="64" height="64" patternUnits="userSpaceOnUse"><path d="M64 0H0V64" fill="none" stroke="#ffffff" stroke-opacity=".05"/></pattern>
   </defs>
-  <rect width="1600" height="900" fill="#050814"/>
+  <rect width="1600" height="900" fill="#07080a"/>
   <rect width="1600" height="900" fill="url(#grid)"/>
   <rect width="1600" height="900" fill="url(#neb1)"/>
   <rect width="1600" height="900" fill="url(#neb2)"/>
   ${stars}
-  <g transform="translate(1250 230)">
-    <ellipse rx="230" ry="70" fill="none" stroke="${a}" stroke-opacity=".35" stroke-dasharray="6 10" transform="rotate(-14)"/>
-    <circle r="120" fill="url(#planet)"/>
-    <ellipse rx="175" ry="34" fill="none" stroke="#e0f2fe" stroke-opacity=".55" stroke-width="4" transform="rotate(-14)"/>
+  <g transform="translate(1240 160)" fill="none" stroke="${a}" stroke-opacity=".55" stroke-width="2">
+    ${graph}
   </g>
-  <g><rect x="980" y="270" width="520" height="320" rx="22" fill="#0b1430" fill-opacity=".72" stroke="#7da0ff" stroke-opacity=".2"/>
+  <g><rect x="980" y="270" width="520" height="320" rx="22" fill="#0f1115" fill-opacity=".85" stroke="#ffffff" stroke-opacity=".12"/>
     <circle cx="1010" cy="290" r="7" fill="#ff5f57"/><circle cx="1034" cy="290" r="7" fill="#febc2e"/><circle cx="1058" cy="290" r="7" fill="#28c840"/>${bars}</g>
   <text x="110" y="200" font-family="JetBrains Mono, monospace" font-size="28" fill="${a}" letter-spacing="6">// ${esc(id.toUpperCase())}</text>
   <text x="110" y="330" font-family="Space Grotesk, Inter, Arial, sans-serif" font-size="${Math.min(104, Math.floor(1500 / title.length))}" font-weight="700" fill="url(#txt)">${esc(title)}</text>

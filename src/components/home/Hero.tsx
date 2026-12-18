@@ -4,6 +4,7 @@ import { PROFILE } from "@/lib/data";
 import { gsap, useGSAP, prefersReducedMotion } from "@/lib/motion";
 import { CtaButtons, Socials } from "../Socials";
 import { TypedLine, TypedRoles } from "../HomeClient";
+import CodeWindow from "./CodeWindow";
 
 const chars = (text: string, cls = "") =>
   text.split("").map((ch, i) => (
@@ -14,7 +15,6 @@ export default function Hero() {
   const root = useRef<HTMLElement>(null);
   const words = PROFILE.name.split(" ");
   const last = words.pop()!;
-  const year = PROFILE.graduation.split(" ").pop();
 
   useGSAP(() => {
     gsap.set([".hero-copy", ".mission", ".scroll-cue"], { visibility: "visible" });
@@ -46,21 +46,7 @@ export default function Hero() {
           <div className="hero-ctas"><CtaButtons /></div>
           <Socials />
         </div>
-        <aside className="panel mission" aria-label="Quick facts for recruiters">
-          <div className="mission-top"><span className="dots"><i /><i /><i /></span><span>mission-control.status</span></div>
-          <div className="orbit-wrap" aria-hidden>
-            <div className="orbit o2"><span className="sat">Python</span><span className="sat s2">TypeScript</span><span className="sat s3">FastAPI</span></div>
-            <div className="orbit o1"><span className="sat">AI</span><span className="sat s2">SQL</span></div>
-            <div className="planet" />
-          </div>
-          <div className="mission-rows">
-            <div className="mission-row"><span>Status</span><span className="status live pulse">Open to work</span></div>
-            <div className="mission-row"><span>Role</span><span>SWE · New Grad {year}</span></div>
-            <div className="mission-row"><span>Focus</span><span>Backend · Full-stack · AI</span></div>
-            <div className="mission-row"><span>Graduates</span><span>{PROFILE.graduation}</span></div>
-            <div className="mission-row"><span>Base</span><span>{PROFILE.location} · relocating OK</span></div>
-          </div>
-        </aside>
+        <CodeWindow />
       </div>
       <div className="scroll-cue" aria-hidden><span className="mouse"><i /></span>Scroll to explore</div>
     </section>

@@ -22,7 +22,7 @@ export default function Manifesto() {
     <section className="manifesto" ref={root} data-scene="1">
       <div className="manifesto-sticky">
         <div className="container">
-          <div className="eyebrow">Mission statement</div>
+          <div className="eyebrow" data-scramble>README.md</div>
           <p className="manifesto-text">
             {TEXT.split(" ").map((w, i) => (
               <span key={i} className={`w${/tested|measured|honest|engineering/.test(w) ? " hl" : ""}`}>{w} </span>

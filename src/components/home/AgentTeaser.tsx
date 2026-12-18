@@ -29,7 +29,7 @@ export default function AgentTeaser() {
     <section ref={root} data-scene="5">
       <div className="container agent-grid">
         <div className="reveal" data-anim="left">
-          <div className="eyebrow">For recruiters</div>
+          <div className="eyebrow" data-scramble>for.recruiters</div>
           <h2>Paste your job description. <span className="gradient-text">My agent checks the fit.</span></h2>
           <p className="lead">The Job Fit Agent reads your role, maps each requirement to evidence in my projects, flags honest gaps, and drafts an outreach message, all in your browser.</p>
           <div className="hero-ctas">

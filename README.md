@@ -1,6 +1,6 @@
 # Salman Aziz Khan — Portfolio
 
-A space-themed, "mission control" portfolio for a May 2027 new-grad software engineer, built with **Next.js 16 (App Router), React 19 and TypeScript**.
+A engineering-themed, "mission control" portfolio for a May 2027 new-grad software engineer, built with **Next.js 16 (App Router), React 19 and TypeScript**.
 
 - **6 pages:** Home, About, Experience, Projects, Job Fit Agent and Contact, plus a 404 page.
 - **AI chatbot ("Ask my AI"):** answers only from this site's data and cites sources. On Vercel it calls an LLM through a Next.js route handler (`/api/chat`). Everywhere else it uses an in-browser search engine, so it always works for free.
@@ -8,7 +8,8 @@ A space-themed, "mission control" portfolio for a May 2027 new-grad software eng
 - **Terminal / command palette:** press <kbd>Ctrl</kbd>/<kbd>⌘</kbd>+<kbd>K</kbd> or <kbd>/</kbd> (try `help`, `projects`, `sudo hire salman`).
 - **Projects:** thumbnails, filters, search, case-study pop-ups with deep links (`/projects#jarvis`), and buttons for code, live demo and video.
 - **Scroll-driven motion (GSAP + ScrollTrigger + Lenis):** a hero name that assembles letter by letter, a pinned statement that lights up word by word, count-up stats, a pinned **horizontal project reel** (stacking cards on mobile), skill marquees that speed up and reverse with your scroll, a timeline that draws itself, and a zoom-in finale. There's also a scroll progress bar, a custom cursor and magnetic buttons.
-- **An always-on 3D galaxy (Three.js + React Three Fiber):** about 9,000 GPU particles that never stop spinning. It morphs from a spiral galaxy to a ringed planet to a wormhole as you scroll, warps with scroll speed, and tilts with the mouse. It falls back to a 2D starfield without WebGL, and all motion respects "reduce motion".
+- **An always-on 3D system scene (Three.js + React Three Fiber, custom shaders):** a neural network with data packets running along its edges. As you scroll, it morphs into a wireframe globe and then a rippling data grid. It spins faster when you scroll fast and tilts with the mouse. It falls back to a 2D starfield without WebGL, and all motion respects "reduce motion".
+- **Engineering details:** a hero code editor that types out your profile in TypeScript, an architecture diagram that assembles itself on scroll with live packets, experience shown as a `git log`, and section labels that decode like a terminal.
 - Live GitHub stats, per-page SEO metadata, sitemap, JSON-LD, accessible markup, a mobile layout, and reduced-motion support.
 - **Quality:** strict TypeScript, Vitest unit tests (agent, chatbot, API route), a content validator, and GitHub Actions CI with a production build on every push.
 
@@ -78,7 +79,7 @@ On Pages the chatbot uses its in-browser engine, because GitHub Pages can't run 
 ### Add a new project (5 steps)
 
 1. **Thumbnail:** save a screenshot (1600×900 works well) as `public/assets/projects/my-app.png`.
-   No screenshot yet? Generate a space-themed one:
+   No screenshot yet? Generate a engineering-themed one:
    ```bash
    npm run thumb -- my-app "My App" "One line about it" "Python,FastAPI,React"
    ```
@@ -127,7 +128,8 @@ On Pages the chatbot uses its in-browser engine, because GitHub Pages can't run 
 | Change my headline, email or links | `PROFILE` in `src/lib/data.ts` |
 | Change the About text or "Currently" list | `ABOUT` in `src/lib/data.ts` |
 | Change colors | the `:root` variables at the top of `src/app/globals.css` |
-| Change the 3D galaxy (shapes, colors, particle count) | `src/components/motion/Galaxy.tsx` |
+| Change the 3D scene (shapes, colors, particle count) | `src/components/motion/Galaxy.tsx` |
+| Change the hero code or the architecture diagram | `src/components/home/CodeWindow.tsx`, `src/components/home/Architecture.tsx` |
 | Change scroll animations | `src/components/home/*.tsx` (home sections) and `src/components/motion/Motion.tsx` (site-wide reveals) |
 | Make any element animate in | add `className="reveal"` (optional `data-anim="left|right|scale|clip"`) |
 | Change a page's layout | `src/app/<page>/page.tsx` |

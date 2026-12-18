@@ -1,5 +1,5 @@
 "use client";
-// Mission-control terminal: Ctrl/⌘ + K or "/" to open. Type `help`.
+// Terminal: Ctrl/⌘ + K or "/" to open. Type `help`.
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import { EXPERIENCE, PROFILE, PROJECTS, SKILLS } from "@/lib/data";
@@ -96,7 +96,7 @@ export default function Terminal() {
     <div className={`terminal${open ? " open" : ""}`} role="dialog" aria-label="Terminal" aria-hidden={!open}>
       <div className="modal-backdrop" onClick={() => setOpen(false)} />
       <div className="terminal-window">
-        <div className="terminal-bar"><span className="dots"><i /><i /><i /></span><span>salman@mission-control: ~</span><span style={{ marginLeft: "auto" }}>esc to close</span></div>
+        <div className="terminal-bar"><span className="dots"><i /><i /><i /></span><span>salman@portfolio: ~</span><span style={{ marginLeft: "auto" }}>esc to close</span></div>
         <div className="terminal-out" aria-live="polite" ref={outRef}>{lines.map((l) => <div key={l.id}>{l.node}</div>)}</div>
         <form className="terminal-in" onSubmit={(e) => { e.preventDefault(); run(value); setValue(""); }}>
           <span className="prompt">visitor@sak:~$</span>

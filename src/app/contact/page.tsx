@@ -15,7 +15,7 @@ export default function Contact() {
       <div className="container">
         <div className="section-head reveal">
           <div className="eyebrow">Contact</div>
-          <h1 style={{ fontSize: "clamp(2.2rem,5vw,3.4rem)" }}>Open a <span className="gradient-text">channel.</span></h1>
+          <h1 style={{ fontSize: "clamp(2.2rem,5vw,3.4rem)" }}>Let&apos;s <span className="gradient-text">talk.</span></h1>
           <p className="lead">Hiring for a {PROFILE.graduation} new-grad role, want to talk through a project, or have a referral in mind? I&apos;d love to hear from you.</p>
         </div>
         <div className="contact-grid">
