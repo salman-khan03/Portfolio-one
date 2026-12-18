@@ -10,7 +10,7 @@ const NODES: N[] = [
   { id: "api", x: 330, y: 200, title: "API", sub: "FastAPI · REST", proof: "Bayou · World Cup Predictor" },
   { id: "workers", x: 570, y: 90, title: "Workers", sub: "Celery · async jobs", proof: "Bayou" },
   { id: "ai", x: 570, y: 310, title: "AI layer", sub: "LLM · tools · RAG", proof: "Jarvis AI · this site" },
-  { id: "db", x: 810, y: 200, title: "Data", sub: "Postgres · pgvector · PostGIS", proof: "Bayou" },
+  { id: "db", x: 810, y: 200, title: "Data", sub: "Postgres · pgvector", proof: "Bayou (plus PostGIS)" },
 ];
 const EDGES: [string, string][] = [["client", "api"], ["api", "workers"], ["api", "ai"], ["workers", "db"], ["ai", "db"]];
 const pos = Object.fromEntries(NODES.map((n) => [n.id, n]));
@@ -34,8 +34,7 @@ export default function Architecture() {
     const tl = gsap.timeline({
       scrollTrigger: {
         trigger: root.current, start: "top 70%", end: "center 45%", scrub: 0.6,
-        onLeave: () => root.current?.classList.add("live"),
-        onEnterBack: () => root.current?.classList.remove("live"),
+        onUpdate: (st) => root.current?.classList.toggle("live", st.progress > 0.92),
       },
     });
     tl.from(".arch-node[data-id=client]", { opacity: 0, scale: 0.8, transformOrigin: "center" })
@@ -59,7 +58,7 @@ export default function Architecture() {
         <div className="panel arch-board">
           <svg viewBox="0 0 900 400" role="img" aria-label="Client to API; API to background workers and an AI layer; both write to a Postgres database with pgvector and PostGIS.">
             <defs>
-              <linearGradient id="edge" x1="0" x2="1"><stop offset="0" stopColor="#38bdf8" /><stop offset="1" stopColor="#818cf8" /></linearGradient>
+              <linearGradient id="edge" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="900" y2="0"><stop offset="0" stopColor="#38bdf8" /><stop offset="1" stopColor="#818cf8" /></linearGradient>
               <filter id="glow"><feGaussianBlur stdDeviation="3" result="b" /><feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge></filter>
             </defs>
             {EDGES.map(([a, b], i) => {
